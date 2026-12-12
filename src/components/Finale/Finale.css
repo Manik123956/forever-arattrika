@@ -1,0 +1,101 @@
+/* ============================================================
+   FINALE — final celebration
+   ============================================================ */
+
+.finale {
+  overflow: hidden;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 1.2rem;
+  background: var(--grad-hero);
+}
+
+.finale-particles { z-index: 0; }
+
+.orb-finale-gold {
+  width: 680px; height: 680px;
+  background: radial-gradient(circle, rgba(216,183,121,0.18) 0%, transparent 65%);
+  top: -8%; left: -6%;
+  animation: orbDrift 13s ease-in-out infinite alternate;
+}
+.orb-finale-plum {
+  width: 720px; height: 720px;
+  background: radial-gradient(circle, rgba(110,60,110,0.14) 0%, transparent 65%);
+  bottom: -8%; right: -6%;
+  animation: orbDrift 15s ease-in-out infinite alternate-reverse;
+}
+
+.confetti-canvas,
+.fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.finale-head {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.section-head-title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.12;
+  margin-top: 1rem;
+}
+.section-head-sub {
+  color: var(--text-muted);
+  font-weight: 300;
+  font-size: 1.08rem;
+}
+
+.finale-celebrate {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 420px);
+  gap: 2rem;
+}
+
+.finale-icons {
+  position: relative;
+  display: flex;
+  gap: 1.6rem;
+  align-items: center;
+}
+.finale-icons svg {
+  filter: drop-shadow(0 0 12px rgba(216,183,121,0.4));
+}
+.i-heart { animation: beatFloat 3.2s ease-in-out infinite; color: var(--rose); }
+.i-sparkles { animation: beatFloat 4s ease-in-out infinite reverse; color: var(--gold-soft); }
+.i-star { animation: beatFloat 3.8s ease-in-out infinite; animation-delay: 2s; color: var(--lavender); }
+@keyframes beatFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.95; }
+  50% { transform: translateY(-12px) scale(1.15); opacity: 1; }
+}
+
+.finale-btn {
+  position: relative;
+  z-index: 6;
+  margin-top: 1rem;
+  font-size: 1.02rem;
+  padding: 1.1rem 2.8rem;
+}
+
+@keyframes orbDrift {
+  from { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  to { transform: translate(20px, -15px) scale(1.12); opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .finale-celebrate { height: calc(100vh - 360px); }
+  .finale-icons { gap: 1.2rem; }
+}

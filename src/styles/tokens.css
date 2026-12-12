@@ -1,0 +1,56 @@
+:root {
+  /* ---- Palette ---- */
+  --black: #100d18;
+  --plum: #24152f;
+  --plum-2: #1b1024;
+  --rose: #d9a6b3;
+  --gold: #d8b779;
+  --gold-soft: #e8cfa0;
+  --ivory: #fff7ef;
+  --lavender: #b9a7d9;
+
+  /* ---- Semantic ---- */
+  --bg: var(--black);
+  --bg-deep: #0b0912;
+  --text: var(--ivory);
+  --text-muted: rgba(255, 247, 239, 0.62);
+  --text-faint: rgba(255, 247, 239, 0.36);
+  --accent: var(--gold);
+  --accent-2: var(--rose);
+  --accent-3: var(--lavender);
+
+  /* ---- Gradients ---- */
+  --grad-hero: radial-gradient(120% 100% at 50% 0%, #2b1838 0%, #1b1024 45%, #0b0912 100%);
+  --grad-gold: linear-gradient(135deg, #f0d9a6 0%, #d8b779 45%, #c79a55 100%);
+  --grad-rose: linear-gradient(135deg, #f3c8d3 0%, #d9a6b3 50%, #b98796 100%);
+  --grad-lavender: linear-gradient(135deg, #d6c9ee 0%, #b9a7d9 50%, #8f7cbb 100%);
+  --grad-text: linear-gradient(120deg, #f7e3bb 0%, #d8b779 40%, #e5b9c6 75%, #c8b7e6 100%);
+
+  /* ---- Glass ---- */
+  --glass: rgba(255, 247, 239, 0.05);
+  --glass-border: rgba(255, 247, 239, 0.12);
+  --glass-strong: rgba(36, 21, 47, 0.6);
+
+  /* ---- Shadows ---- */
+  --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.5);
+  --shadow-glow-gold: 0 0 40px rgba(216, 183, 121, 0.25), 0 0 120px rgba(216, 183, 121, 0.12);
+  --shadow-glow-rose: 0 0 40px rgba(217, 166, 179, 0.22), 0 0 120px rgba(217, 166, 179, 0.1);
+
+  /* ---- Type ---- */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', 'Segoe UI', system-ui, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur-fast: 0.35s;
+  --dur-med: 0.7s;
+  --dur-slow: 1.2s;
+
+  /* ---- Layout ---- */
+  --section-max: 1200px;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}

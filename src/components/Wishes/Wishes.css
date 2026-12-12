@@ -1,0 +1,107 @@
+/* ============================================================
+   WISHES — animated wish cards
+   ============================================================ */
+
+.wishes { overflow: hidden; }
+.wishes-particles { z-index: 0; }
+
+.orb-wishes-rose {
+  width: 660px; height: 660px;
+  background: radial-gradient(circle, rgba(217,166,179,0.14) 0%, transparent 65%);
+  top: -6%; right: -4%;
+  animation: orbDrift 13s ease-in-out infinite alternate;
+}
+.orb-wishes-lav {
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(185,167,217,0.12) 0%, transparent 65%);
+  bottom: -8%; left: -4%;
+  animation: orbDrift 15s ease-in-out infinite alternate-reverse;
+}
+
+.wishes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .wishes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .wishes-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.wish-card {
+  position: relative;
+  padding: 2.6rem 1.9rem 2rem;
+  border-radius: var(--radius-lg);
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.4s var(--ease-out);
+  cursor: default;
+}
+.wish-card:hover {
+  border-color: rgba(216,183,121,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+
+.wish-card.accent-gold {
+  background: linear-gradient(135deg, rgba(216,183,121,0.07), rgba(217,166,179,0.04));
+}
+.wish-card.accent-lavender {
+  background: linear-gradient(135deg, rgba(185,167,217,0.07), rgba(216,183,121,0.04));
+}
+.wish-card.accent-rose {
+  background: linear-gradient(135deg, rgba(217,166,179,0.07), rgba(185,167,217,0.04));
+}
+
+.wish-icon-wrap {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  background: rgba(255,247,239,0.1);
+  border: 1px solid rgba(255,247,239,0.2);
+  display: grid; place-items: center;
+  margin-bottom: 1.3rem;
+  color: var(--gold-soft);
+  transition: all 0.3s var(--ease-out);
+}
+.wish-card:hover .wish-icon-wrap {
+  background: var(--gold);
+  color: #100d18;
+  transform: scale(1.1);
+}
+
+.wish-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  margin: 0 0 0.9rem;
+  color: var(--ivory);
+}
+
+.wish-text {
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.7;
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.wish-dots {
+  position: absolute;
+  bottom: 2rem;
+  left: 1.9rem;
+  right: 1.9rem;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  opacity: 0.5;
+}
+.wish-dots span {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+}

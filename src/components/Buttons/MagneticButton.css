@@ -1,0 +1,35 @@
+/* ============================================================
+   MAGNETIC BUTTON — subtle scale & glow
+   ============================================================ */
+
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 247, 239, 0.28);
+  color: var(--ivory);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(255, 247, 239, 0.04);
+  backdrop-filter: blur(10px);
+  transition: all var(--dur-fast) var(--ease-out);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  isolation: isolate;
+}
+.magnetic-btn:hover {
+  border-color: rgba(216, 183, 121, 0.7);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(216, 183, 121, 0.08);
+}
+.magnetic-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+.magnetic-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

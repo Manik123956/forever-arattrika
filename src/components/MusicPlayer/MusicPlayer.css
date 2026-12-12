@@ -1,0 +1,190 @@
+/* ============================================================
+   MUSIC PLAYER — floating glass pill
+   ============================================================ */
+
+.music-player {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-width: 240px;
+  max-width: calc(100vw - 2.4rem);
+  background: rgba(20, 13, 30, 0.72);
+  border: 1px solid rgba(255, 247, 239, 0.14);
+  border-radius: 999px;
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(216, 183, 121, 0.06),
+    0 0 30px rgba(216, 183, 121, 0.08);
+  overflow: hidden;
+  transition: border-radius 0.4s var(--ease-out), box-shadow 0.4s;
+}
+
+.music-player.open {
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 50px rgba(216, 183, 121, 0.14);
+}
+
+.mp-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem 0.7rem 0.9rem;
+  width: 100%;
+  text-align: left;
+  color: var(--ivory);
+  background: transparent;
+  transition: background 0.3s;
+}
+.mp-toggle:hover { background: rgba(255, 247, 239, 0.05); }
+.mp-toggle svg { color: var(--gold-soft); flex-shrink: 0; }
+
+.mp-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.mp-eq span {
+  width: 4px;
+  height: 22px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--gold-soft), var(--rose));
+  transform-origin: bottom;
+  transform: scaleY(0.18);
+  opacity: 0.55;
+  transition: transform 0.3s;
+}
+.mp-eq span.eq-on { animation: eqBounce 0.9s ease-in-out infinite; opacity: 1; }
+.mp-eq span.d1 { animation-delay: 0.12s; }
+.mp-eq span.d2 { animation-delay: 0.28s; }
+.mp-eq span.d3 { animation-delay: 0.44s; }
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+.mp-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.mp-title {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-artist {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.mp-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1rem 0.85rem;
+  border-top: 1px solid rgba(255, 247, 239, 0.08);
+  animation: mpSlideIn 0.35s var(--ease-out);
+}
+@keyframes mpSlideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mp-play {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--grad-gold);
+  color: #24152f;
+  box-shadow: 0 6px 20px rgba(216, 183, 121, 0.35);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+  flex-shrink: 0;
+}
+.mp-play:hover { transform: scale(1.08); box-shadow: 0 8px 28px rgba(216, 183, 121, 0.5); }
+.mp-play:active { transform: scale(0.96); }
+
+.mp-vol-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+.mp-icon-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--gold-soft);
+  transition: background 0.25s;
+  flex-shrink: 0;
+}
+.mp-icon-btn:hover { background: rgba(255, 247, 239, 0.09); }
+
+.mp-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 60px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--rose) 100%);
+  outline: none;
+  cursor: pointer;
+}
+.mp-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.mp-volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  cursor: pointer;
+}
+
+.mp-state {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .music-player {
+    bottom: 0.9rem;
+    right: 0.9rem;
+    left: 0.9rem;
+    min-width: unset;
+  }
+  .mp-toggle { padding: 0.6rem 0.85rem; }
+}
